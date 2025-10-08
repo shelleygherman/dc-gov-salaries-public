@@ -3,7 +3,7 @@ from datetime import datetime
 from getdata import get_update_date
 
 import locale
-locale.setlocale( locale.LC_ALL, '' )
+locale.setlocale( locale.LC_ALL, 'en_US.utf8' )
 
 def add_years_employed(df):
     """Add years employed column by finding difference between today and start date."""
