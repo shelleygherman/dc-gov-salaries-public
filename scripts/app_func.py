@@ -1,6 +1,6 @@
 import pandas as pd
 from datetime import datetime
-from getdata import get_update_date_from_s3
+from getdata import get_update_date
 
 import locale
 locale.setlocale( locale.LC_ALL, '' )
@@ -28,7 +28,7 @@ def compensation_to_usd(df):
 
 def get_sets(df, agency_list=None):
 
-    lastupdated = get_update_date_from_s3(key='lastupdated.txt')
+    lastupdated = get_update_date()
 
     df['fullname'] = df['firstname'] + df['lastname']
 
@@ -76,7 +76,7 @@ def jaccard_similarity_of_agencies(df, agency_list):
 def get_percent_change(df):
     """Get percent change of mean compensation and employee count per agency. Return as DataFrame"""
 
-    lastupdated = get_update_date_from_s3(key='lastupdated.txt')
+    lastupdated = get_update_date()
 
     df_compensation_change = df.groupby(['agency', 'lastupdated'])['compensation'].mean().reset_index().pivot(index='agency', columns='lastupdated', values='compensation').reset_index()
     df_compensation_change['compensation_pc'] = ((df_compensation_change[lastupdated] - df_compensation_change['4/01/2025']) / df_compensation_change['4/01/2025'])
