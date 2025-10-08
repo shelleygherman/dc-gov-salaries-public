@@ -1,0 +1,9 @@
+.ipynb_checkpoints
+chromedriver-mac-arm64
+.DS_Store
+scrap
+terraform/.terraform
+terraform/.terraform.lock.hcl
+venv
+__pycache__
+icons
