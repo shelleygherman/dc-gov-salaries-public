@@ -46,7 +46,6 @@ with st.sidebar.container(key="sidebar_bottom_container"):
     st.markdown("#")
     st.markdown("#")
     st.markdown("#")
-    st.markdown("#")
     st.write("Created by Shelley Taher")
     st.markdown(
     "[LinkedIn](https://www.linkedin.com/in/ShelleyTaher) | "
